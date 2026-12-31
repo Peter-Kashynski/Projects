@@ -26,11 +26,11 @@
       <div class="stats">
         <div>
           <span>Round</span>
-          <strong id="round-label">1</strong>
+          <strong id="round-label">1 / 5</strong>
         </div>
         <div>
           <span>Score</span>
-          <strong id="score-label">0</strong>
+          <strong id="score-label">0 / 5000</strong>
         </div>
       </div>
     </header>
@@ -51,6 +51,16 @@
       </div>
       <button id="guess-btn" class="map-footer-btn" type="button" disabled>Place your pin on the map</button>
       <button id="next-btn" class="map-footer-btn" type="button" hidden>Next location</button>
+    </div>
+
+    <div id="end-screen" class="end-screen" hidden>
+      <div class="end-card">
+        <p class="end-kicker">Game over</p>
+        <h2>Your score</h2>
+        <p class="end-score"><span id="final-score">0</span> / 5000</p>
+        <p id="end-blurb" class="end-blurb"></p>
+        <button id="play-again-btn" type="button">Play again</button>
+      </div>
     </div>
 
     <div id="maps-error" class="maps-error" hidden></div>

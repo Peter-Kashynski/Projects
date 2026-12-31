@@ -90,7 +90,7 @@ html.maps-dev-mode .dismissButton {
 }
 
 .stats div {
-  min-width: 92px;
+  min-width: 108px;
   padding: 8px 12px;
   border-radius: 12px;
   background: var(--paper);
@@ -143,8 +143,80 @@ html.maps-dev-mode .dismissButton {
 
 .result[hidden],
 .maps-error[hidden],
+.end-screen[hidden],
 .map-footer-btn[hidden] {
   display: none;
+}
+
+.end-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(16, 22, 18, 0.72);
+}
+
+.end-card {
+  width: min(420px, 100%);
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.end-kicker,
+.end-card h2,
+.end-score,
+.end-blurb {
+  margin: 0;
+}
+
+.end-kicker {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5d675f;
+}
+
+.end-card h2 {
+  margin-top: 8px;
+  font-size: 28px;
+}
+
+.end-score {
+  margin: 12px 0 10px;
+  color: var(--green);
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.end-blurb {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+#play-again-btn {
+  margin-top: 20px;
+  min-width: 180px;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green);
+  color: white;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#play-again-btn:hover {
+  background: #0e4a36;
 }
 
 .result-kicker,

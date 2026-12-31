@@ -190,6 +190,8 @@ const poi_list =  [
   ]
 
 const CAMPUS = { lat: 37.2706829, lng: -76.7159741 };
+const TOTAL_ROUNDS = 5;
+const MAX_SCORE = 5000;
 
 const streetViewEl = document.getElementById("street-view");
 const mapDock = document.getElementById("map-dock");
@@ -198,6 +200,7 @@ const nextBtn = document.getElementById("next-btn");
 const hintEl = document.getElementById("hint");
 const resultEl = document.getElementById("result");
 const mapsErrorEl = document.getElementById("maps-error");
+const endScreen = document.getElementById("end-screen");
 
 let map;
 let panorama;
@@ -206,7 +209,7 @@ let answerMarker;
 let guessLine;
 let currentPoi;
 let guessLatLng;
-let lastIndex = -1;
+let usedIndexes = new Set();
 let round = 1;
 let totalScore = 0;
 let roundLocked = false;
@@ -275,14 +278,41 @@ function pointsFor(meters) {
 }
 
 function pickLocation() {
-  let index = Math.floor(Math.random() * poi_list.length);
-  if (poi_list.length > 1) {
-    while (index === lastIndex) {
-      index = Math.floor(Math.random() * poi_list.length);
-    }
+  const available = [];
+  for (let i = 0; i < poi_list.length; i += 1) {
+    if (!usedIndexes.has(i)) available.push(i);
   }
-  lastIndex = index;
+  const pool = available.length ? available : poi_list.map((_, i) => i);
+  const index = pool[Math.floor(Math.random() * pool.length)];
+  usedIndexes.add(index);
   currentPoi = poi_list[index];
+}
+
+function updateHud() {
+  document.getElementById("round-label").textContent = `${round} / ${TOTAL_ROUNDS}`;
+  document.getElementById("score-label").textContent = `${totalScore} / ${MAX_SCORE}`;
+}
+
+function scoreBlurb(score) {
+  const ratio = score / MAX_SCORE;
+  if (ratio >= 0.85) return "Campus expert. You really know William & Mary.";
+  if (ratio >= 0.6) return "Solid run. You were close on a lot of these.";
+  if (ratio >= 0.35) return "Not bad. Another five rounds and you will lock it in.";
+  return "Tough round. Walk the campus in Street View and try again.";
+}
+
+function showEndScreen() {
+  document.getElementById("final-score").textContent = String(totalScore);
+  document.getElementById("end-blurb").textContent = scoreBlurb(totalScore);
+  endScreen.hidden = false;
+}
+
+function startGame() {
+  usedIndexes = new Set();
+  round = 1;
+  totalScore = 0;
+  endScreen.hidden = true;
+  startRound();
 }
 
 function clearRoundGraphics() {
@@ -363,7 +393,8 @@ function startRound() {
   resultEl.hidden = true;
   hintEl.hidden = false;
   hintEl.textContent = "Look around, then hover the map and drop a pin.";
-  document.getElementById("round-label").textContent = String(round);
+  nextBtn.textContent = round === TOTAL_ROUNDS ? "See your score" : "Next location";
+  updateHud();
   map.setCenter(CAMPUS);
   map.setZoom(16);
   setMapOpen(false);
@@ -405,7 +436,7 @@ function submitGuess() {
   document.getElementById("points-value").textContent = String(points);
   document.getElementById("place-name").textContent = currentPoi.name;
   document.getElementById("place-desc").textContent = currentPoi.desc;
-  document.getElementById("score-label").textContent = String(totalScore);
+  updateHud();
 
   resultEl.hidden = false;
   hintEl.hidden = true;
@@ -453,12 +484,17 @@ async function boot() {
 
   guessBtn.addEventListener("click", submitGuess);
   nextBtn.addEventListener("click", () => {
+    if (round >= TOTAL_ROUNDS) {
+      showEndScreen();
+      return;
+    }
     round += 1;
     startRound();
   });
+  document.getElementById("play-again-btn").addEventListener("click", startGame);
 
   watchMapsNags();
-  startRound();
+  startGame();
 }
 
 boot();
