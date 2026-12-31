@@ -8,6 +8,8 @@ Worked with a team of three to build a high-performance, interactive web applica
 
 Contributed to core game logic on both the front and back end to ensure accurate scoring and smooth gameplay. The project was recognized with first place in the "Best Data and Maps" category for its innovative use of spatial data and interactive design.
 
+To play: https://peter-kashynski.github.io/Projects/Historeoguesser/
+
 ## Technologies Used
 
 - **Front End:** HTML, CSS, JavaScript  
