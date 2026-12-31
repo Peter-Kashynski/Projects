@@ -146,11 +146,16 @@ html.maps-dev-mode .dismissButton {
   font-weight: 700;
   cursor: pointer;
   box-shadow: var(--shadow);
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .actions button:disabled {
   background: #8d958f;
   cursor: not-allowed;
+}
+
+#guess-btn:not(:disabled) {
+  background: var(--green);
 }
 
 .result {
@@ -217,41 +222,74 @@ html.maps-dev-mode .dismissButton {
   right: 18px;
   bottom: 18px;
   z-index: 8;
-  width: 240px;
-  height: 168px;
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  height: 154px;
   overflow: hidden;
   border: 3px solid white;
   border-radius: 16px;
   background: white;
-  box-shadow: var(--shadow);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  transform-origin: bottom right;
+  transition:
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
 }
 
 .map-dock.open {
-  width: min(560px, calc(100vw - 36px));
-  height: min(460px, calc(100vh - 110px));
+  width: 540px;
+  height: 432px;
+  max-width: calc(100vw - 36px);
+  max-height: calc(100vh - 118px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
 }
 
-.map-label {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 2;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(20, 32, 24, 0.78);
-  color: white;
-  font-family: "Segoe UI", sans-serif;
-  font-size: 12px;
-  pointer-events: none;
-}
-
-.map-dock.open .map-label {
-  display: none;
+.map-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #d7d7d7;
 }
 
 #minimap {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.pin-prompt {
+  display: none;
+  flex: 0 0 52px;
+  align-items: center;
+  justify-content: center;
+  background: #6f6f6f;
+  color: white;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  text-align: center;
+  pointer-events: none;
+}
+
+.map-dock.open .pin-prompt {
+  display: flex;
+}
+
+.map-dock.has-pin .pin-prompt,
+.map-dock.revealed .pin-prompt {
+  display: none;
+}
+
+.map-dock.has-pin.open,
+.map-dock.revealed.open {
+  height: 380px;
+  max-height: calc(100vh - 170px);
 }
 
 .maps-error {
@@ -299,11 +337,19 @@ html.maps-dev-mode .dismissButton {
     height: 108px;
   }
 
+  .pin-prompt {
+    font-size: 13px;
+    flex-basis: 44px;
+  }
+
   .map-dock.open {
-    right: 10px;
-    bottom: 68px;
     width: calc(100vw - 20px);
-    height: min(420px, calc(100vh - 190px));
+    height: min(404px, calc(100vh - 166px));
+  }
+
+  .map-dock.has-pin.open,
+  .map-dock.revealed.open {
+    height: min(360px, calc(100vh - 210px));
   }
 
   .actions {

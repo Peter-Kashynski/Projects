@@ -247,7 +247,13 @@ function refreshMap() {
 
 function setMapOpen(open) {
   mapDock.classList.toggle("open", open);
-  window.setTimeout(refreshMap, 300);
+  window.setTimeout(refreshMap, 280);
+}
+
+function setPinReady(ready) {
+  mapDock.classList.toggle("has-pin", ready);
+  guessBtn.disabled = !ready;
+  guessBtn.textContent = ready ? "Guess" : "Place a pin";
 }
 
 function metersBetween(a, b) {
@@ -341,7 +347,7 @@ function placeGuess(latLng) {
     position: guessLatLng,
     title: "Your guess",
   });
-  guessBtn.disabled = false;
+  setPinReady(true);
   hintEl.textContent = "Pin dropped. Press Guess when you are ready.";
 }
 
@@ -349,7 +355,8 @@ function startRound() {
   roundLocked = false;
   clearRoundGraphics();
   pickLocation();
-  guessBtn.disabled = true;
+  mapDock.classList.remove("revealed");
+  setPinReady(false);
   guessBtn.hidden = false;
   nextBtn.hidden = true;
   resultEl.hidden = true;
@@ -403,6 +410,8 @@ function submitGuess() {
   hintEl.hidden = true;
   guessBtn.hidden = true;
   nextBtn.hidden = false;
+  mapDock.classList.add("revealed");
+  mapDock.classList.remove("has-pin");
 }
 
 async function boot() {
@@ -428,11 +437,19 @@ async function boot() {
     if (event.latLng) placeGuess(event.latLng);
   });
 
-  mapDock.addEventListener("mouseenter", () => setMapOpen(true));
-  mapDock.addEventListener("mouseleave", () => {
-    if (!roundLocked && !guessLatLng) setMapOpen(false);
+  let closeTimer;
+  mapDock.addEventListener("mouseenter", () => {
+    window.clearTimeout(closeTimer);
+    setMapOpen(true);
   });
-  mapDock.addEventListener("focusin", () => setMapOpen(true));
+  mapDock.addEventListener("mouseleave", () => {
+    if (roundLocked || guessLatLng) return;
+    closeTimer = window.setTimeout(() => setMapOpen(false), 160);
+  });
+  mapDock.addEventListener("focusin", () => {
+    window.clearTimeout(closeTimer);
+    setMapOpen(true);
+  });
 
   guessBtn.addEventListener("click", submitGuess);
   nextBtn.addEventListener("click", () => {

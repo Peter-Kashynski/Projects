@@ -38,7 +38,7 @@
     <p id="hint" class="hint">Look around, then hover the map and drop a pin.</p>
 
     <div class="actions">
-      <button id="guess-btn" type="button" disabled>Guess</button>
+      <button id="guess-btn" type="button" disabled>Place a pin</button>
       <button id="next-btn" type="button" hidden>Next location</button>
     </div>
 
@@ -51,8 +51,10 @@
     </section>
 
     <div id="map-dock" class="map-dock">
-      <div class="map-label">Hover to guess</div>
-      <div id="minimap"></div>
+      <div class="map-stage">
+        <div id="minimap"></div>
+      </div>
+      <div id="pin-prompt" class="pin-prompt">Place your pin on the map</div>
     </div>
 
     <div id="maps-error" class="maps-error" hidden></div>
