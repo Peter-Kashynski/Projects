@@ -188,321 +188,235 @@ const poi_list =  [
   
   
   ]
-  
-  
-  let guess_location;
-  let random_poi;
-  let random_location;
-  let random_name;
-  let random_desc;
-  
-  let markers = [];
-  
-  // Google Maps API setup
-  const { Map } = await google.maps.importLibrary("maps");
-  const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
-  const { StreetViewPanorama, StreetViewService } = await google.maps.importLibrary("streetView");
 
-  const myLatLng = { lat: 37.2706829, lng: -76.7159741 };
-  const map = new Map(document.getElementById("minimap"), {
-    center: myLatLng,
+const CAMPUS = { lat: 37.2706829, lng: -76.7159741 };
+
+const streetViewEl = document.getElementById("street-view");
+const mapDock = document.getElementById("map-dock");
+const guessBtn = document.getElementById("guess-btn");
+const nextBtn = document.getElementById("next-btn");
+const hintEl = document.getElementById("hint");
+const resultEl = document.getElementById("result");
+const mapsErrorEl = document.getElementById("maps-error");
+
+let map;
+let panorama;
+let guessMarker;
+let answerMarker;
+let guessLine;
+let currentPoi;
+let guessLatLng;
+let lastIndex = -1;
+let round = 1;
+let totalScore = 0;
+let roundLocked = false;
+
+function showMapsError(message) {
+  mapsErrorEl.hidden = false;
+  mapsErrorEl.textContent = message;
+}
+
+function refreshMap() {
+  if (!map) return;
+  const center = map.getCenter();
+  google.maps.event.trigger(map, "resize");
+  if (center) map.setCenter(center);
+}
+
+function setMapOpen(open) {
+  mapDock.classList.toggle("open", open);
+  window.setTimeout(refreshMap, 300);
+}
+
+function metersBetween(a, b) {
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const earth = 6371000;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const lat1 = toRad(a.lat);
+  const lat2 = toRad(b.lat);
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+  return 2 * earth * Math.asin(Math.sqrt(h));
+}
+
+function pointsFor(meters) {
+  return Math.max(0, Math.round(1000 * Math.exp(-meters / 180)));
+}
+
+function pickLocation() {
+  let index = Math.floor(Math.random() * poi_list.length);
+  if (poi_list.length > 1) {
+    while (index === lastIndex) {
+      index = Math.floor(Math.random() * poi_list.length);
+    }
+  }
+  lastIndex = index;
+  currentPoi = poi_list[index];
+}
+
+function clearRoundGraphics() {
+  if (guessMarker) guessMarker.setMap(null);
+  if (answerMarker) answerMarker.setMap(null);
+  if (guessLine) guessLine.setMap(null);
+  guessMarker = null;
+  answerMarker = null;
+  guessLine = null;
+  guessLatLng = null;
+}
+
+async function showStreetView(position) {
+  let panoId = null;
+  try {
+    const { data } = await new google.maps.StreetViewService().getPanorama({
+      location: position,
+      radius: 200,
+      source: google.maps.StreetViewSource.OUTDOOR,
+      preference: google.maps.StreetViewPreference.NEAREST,
+    });
+    panoId = data.location.pano;
+  } catch (err) {
+    console.warn("No nearby Street View panorama", err);
+  }
+
+  const options = {
+    clickToGo: true,
+    linksControl: true,
+    panControl: true,
+    zoomControl: true,
+    addressControl: false,
+    showRoadLabels: false,
+    fullscreenControl: false,
+    motionTracking: false,
+    motionTrackingControl: false,
+    enableCloseButton: false,
+  };
+
+  if (panoId) options.pano = panoId;
+  else options.position = position;
+
+  if (!panorama) {
+    panorama = new google.maps.StreetViewPanorama(streetViewEl, options);
+  } else if (panoId) {
+    panorama.setOptions(options);
+    panorama.setPano(panoId);
+    panorama.setVisible(true);
+  } else {
+    panorama.setOptions(options);
+    panorama.setPosition(position);
+  }
+}
+
+function placeGuess(latLng) {
+  if (roundLocked) return;
+  guessLatLng = { lat: latLng.lat(), lng: latLng.lng() };
+  if (guessMarker) guessMarker.setMap(null);
+  guessMarker = new google.maps.Marker({
+    map,
+    position: guessLatLng,
+    title: "Your guess",
+  });
+  guessBtn.disabled = false;
+  hintEl.textContent = "Pin dropped. Press Guess when you are ready.";
+}
+
+function startRound() {
+  roundLocked = false;
+  clearRoundGraphics();
+  pickLocation();
+  guessBtn.disabled = true;
+  guessBtn.hidden = false;
+  nextBtn.hidden = true;
+  resultEl.hidden = true;
+  hintEl.hidden = false;
+  hintEl.textContent = "Look around, then hover the map and drop a pin.";
+  document.getElementById("round-label").textContent = String(round);
+  map.setCenter(CAMPUS);
+  map.setZoom(16);
+  setMapOpen(false);
+  showStreetView(currentPoi.coords);
+}
+
+function submitGuess() {
+  if (roundLocked || !guessLatLng || !currentPoi) return;
+  roundLocked = true;
+
+  const meters = metersBetween(guessLatLng, currentPoi.coords);
+  const points = pointsFor(meters);
+  totalScore += points;
+
+  answerMarker = new google.maps.Marker({
+    map,
+    position: currentPoi.coords,
+    title: currentPoi.name,
+    label: "A",
+  });
+  guessLine = new google.maps.Polyline({
+    map,
+    path: [guessLatLng, currentPoi.coords],
+    strokeColor: "#115740",
+    strokeOpacity: 0.9,
+    strokeWeight: 3,
+  });
+
+  const bounds = new google.maps.LatLngBounds();
+  bounds.extend(guessLatLng);
+  bounds.extend(currentPoi.coords);
+  setMapOpen(true);
+  window.setTimeout(() => {
+    refreshMap();
+    map.fitBounds(bounds, 48);
+  }, 320);
+
+  document.getElementById("distance-value").textContent = String(Math.round(meters));
+  document.getElementById("points-value").textContent = String(points);
+  document.getElementById("place-name").textContent = currentPoi.name;
+  document.getElementById("place-desc").textContent = currentPoi.desc;
+  document.getElementById("score-label").textContent = String(totalScore);
+
+  resultEl.hidden = false;
+  hintEl.hidden = true;
+  guessBtn.hidden = true;
+  nextBtn.hidden = false;
+}
+
+async function boot() {
+  try {
+    await google.maps.importLibrary("maps");
+    await google.maps.importLibrary("streetView");
+  } catch (err) {
+    showMapsError("Google Maps could not load. Check the API key and that the Maps JavaScript API is enabled.");
+    throw err;
+  }
+
+  map = new google.maps.Map(document.getElementById("minimap"), {
+    center: CAMPUS,
     zoom: 16,
     streetViewControl: false,
     mapTypeControl: false,
     fullscreenControl: false,
-    zoomControl: false,
-    mapId: "4504f8b37365c3d0",
+    zoomControl: true,
+    clickableIcons: false,
   });
-  
-  let marker = new AdvancedMarkerElement({
-    map,
-    position: { lat: 37.2706829, lng: -76.7159741 },
+
+  map.addListener("click", (event) => {
+    if (event.latLng) placeGuess(event.latLng);
   });
-  markers.push(marker); 
-  
-  // Initialize rndmarker but don't set its map until later
-  let rndmarker = new AdvancedMarkerElement({
-    map: null, // Initially null; it will be set when we reveal the location
+
+  mapDock.addEventListener("mouseenter", () => setMapOpen(true));
+  mapDock.addEventListener("mouseleave", () => {
+    if (!roundLocked && !guessLatLng) setMapOpen(false);
   });
-  
-  let panorama;
+  mapDock.addEventListener("focusin", () => setMapOpen(true));
 
-  const panoramaOptions = {
-    linksControl: false,
-    panControl: true,
-    enableCloseButton: false,
-    fullscreenControl: false,
-    addressControl: false,
-    showRoadLabels: false,
-    clickToGo: false,
-    zoomControl: false,
-  };
-
-  // Building coordinates are often off the road. Snap to the nearest photo
-  // so the main view is an actual Street View image.
-  async function showStreetView(position) {
-    const container = document.getElementById("map");
-    let panoId = null;
-
-    try {
-      const { data } = await new StreetViewService().getPanorama({
-        location: position,
-        radius: 200,
-        source: google.maps.StreetViewSource.OUTDOOR,
-        preference: google.maps.StreetViewPreference.NEAREST,
-      });
-      panoId = data.location.pano;
-    } catch (err) {
-      console.warn("No nearby Street View panorama", err);
-    }
-
-    const viewOptions = panoId
-      ? { ...panoramaOptions, pano: panoId }
-      : { ...panoramaOptions, position };
-
-    if (!panorama) {
-      panorama = new StreetViewPanorama(container, viewOptions);
-    } else if (panoId) {
-      panorama.setPano(panoId);
-    } else {
-      panorama.setPosition(position);
-    }
-  }
-
-  // Function to initialize the game
-  function initialize() { 
-    if (!random_location) {
-      randomize_location(); // Only randomize location once 
-    }
-    
-    clear_markers();
-    showStreetView(random_location);
-  
-    map.addListener("click", (mapsMouseEvent) => {
-        marker.setMap(null);
-        guess_location = mapsMouseEvent.latLng;  
-        marker = new AdvancedMarkerElement({
-            map,
-            position: mapsMouseEvent.latLng, 
-        });   
-        markers.push(marker);  
-  
-        
-        const checkbox = document.getElementById("myCheckbox");
-        const label = document.getElementById("custom-checkbox");
-        const guessButton = document.getElementById("translateCheckbox");  
-        // const message = document.getElementById("preguess-message");  
-        // const location = document.getElementById("next-location-btn");
-  
-        checkbox.disabled = false;
-        label.disabled = false;
-        // guessButton.removeAttribute("hidden");
-        guessButton.disabled = false; 
-        // message.style.display = "none";  
-        // location.setAttribute("hidden", true)
-    });
-  
-    document.getElementById("myCheckbox").addEventListener("change", function() {
-      const descriptionFlexbox = document.querySelector(".description-flexbox"); 
-      const nextLocationButton = document.getElementById("next-location-btn"); 
-      // const DistanceValue = document.getElementById("distance-value");   
-      const Score = document.getElementById("score-flexbox")
-  
-    
-      if (this.checked) { 
-        guess(); // Call function to reveal location when checkbox is checked 
-        disableMap(); // Disable the map 
-  
-        descriptionFlexbox.classList.add("translate"); 
-        descriptionFlexbox.hidden = false;  
-  
-        nextLocationButton.removeAttribute("hidden");  
-        nextLocationButton.classList.remove("hidden"); 
-        nextLocationButton.hidden = false;
-  
-      } 
-    });    
-  } 
-  
-  function resetGame() {
-    clear_markers(); // Clear current guess and revealed markers
-    randomize_location(); // Get a new random location
-    enableMap(); 
-  
-  
-    // Reset UI elements
-    const checkbox = document.getElementById("myCheckbox");
-    const label = document.getElementById("custom-checkbox");
-    const guessButton = document.getElementById("translateCheckbox");
-    const message = document.getElementById("preguess-message");
-    const distanceValue = document.getElementById("distance-value");
-    const nextLocationBtn = document.getElementById("next-location-btn");
-    const descriptionBox = document.querySelector(".description-flexbox");
-  
-    // Reset the checkbox and button states
-    checkbox.checked = false;
-    checkbox.disabled = true;
-    label.disabled = true;
-    guessButton.hidden = true;
-    guessButton.disabled = true;
-    nextLocationBtn.hidden = true;
-    distanceValue.innerText = ""; // Clear the distance display
-  
-    // Re-show the description box and prepare for the next guess 
-    descriptionBox.hidden = false;
-    // descriptionBox.classList.remove("hidden"); 
-    descriptionBox.classList.remove("translate");  
-  
-    showStreetView(random_location);
-    
-    rndmarker.setMap(null); // Hide the previous random location marker
-  }
-  
-  
-  document.getElementById("myCheckbox").addEventListener("change", function() {
-    const descriptionFlexbox = document.querySelector(".description-flexbox"); 
-    const nextLocationButton = document.getElementById("next-location-btn");
-  
-    if (this.checked) { 
-      guess(); // Call function to reveal location when checkbox is checked 
-      disableMap(); // Disable the map 
-  
-      // Move the description flexbox down
-      descriptionFlexbox.classList.add("translate"); // Add the translation class  
-      descriptionFlexbox.classList.remove("hidden");
-  
-      nextLocationButton.removeAttribute("hidden");  // Remove the 'hidden' attribute
-      nextLocationButton.classList.remove("hidden"); 
-      nextLocationButton.hidden = false;
-  
-    }  
+  guessBtn.addEventListener("click", submitGuess);
+  nextBtn.addEventListener("click", () => {
+    round += 1;
+    startRound();
   });
-  
-  // Add event listener to the Next Location button
-  document.getElementById("next-location-btn").addEventListener("click", function () {
-    resetGame(); // Call the reset game function
-    this.classList.add("hidden"); // Hide the 'Next Location' button after reset
-  
-    const descriptionBox = document.querySelector(".description-flexbox");
-    descriptionBox.classList.add("hidden"); 
-  });
-  
-  
-  // Function to calculate the distance between guess and actual location
-  function calculate_distance() {
-    var randomLat = random_location.lat;
-    var randomLng = random_location.lng;
-    var guessLat = guess_location.lat();
-    var guessLng = guess_location.lng();
-  
-    var dLat = 111.32 * Math.abs(randomLat - guessLat);
-    var dLng = (40075 * Math.cos(randomLat * Math.PI / 180) / 360) * (randomLng - guessLng); 
-    var distance = 1000 * (Math.sqrt(Math.pow(dLat, 2) + Math.pow(dLng, 2))); 
-  
-    if (distance > 3000) {
-        return "WTF"; 
-    } else {
-        return distance;
-    }
-  }
-  
-  // Clear all markers on the map
-  function clear_markers() {
-    markers.forEach(marker => {
-        marker.setMap(null);
-    });
-    markers = [];
-  }
-  
-  // Assuming rndmarker is your correct location marker
-  let isCorrectMarker = false; // This will track if the rndmarker is the correct one
-  
-  function reveal_location() {
-      rndmarker.setMap(map); // Show the random marker on the map
-  }
-  
-  
-  
-  // Guess function to reveal location and calculate distance
-  function guess() {
-    reveal_location(); 
-    var result = calculate_distance(); 
-  
-    if (typeof result === "string") {
-        document.getElementById("distance-value").innerText = result; 
-    } else {
-        document.getElementById("distance-value").innerText = Math.round(result); 
-    } 
-  
-    const checkbox = document.getElementById("myCheckbox");
-    const guessButton = document.getElementById("translateCheckbox");
-    checkbox.disabled = true; 
-    guessButton.disabled = true;  
-  
-  
-    // Show the "Next Location" button after the guess
-    const nextLocationBtn = document.getElementById("next-location-btn");
-    nextLocationBtn.removeAttribute("hidden"); // Show the button
-  }
-  
-  
-  
-  // Randomize the POI location and set the global variables
-  function randomize_location() {
-    random_poi = poi_list[Math.floor(Math.random() * poi_list.length)];
-    random_location = random_poi.coords;
-    random_name = random_poi.name;
-    random_desc = random_poi.desc;
-  
-    // Update the position of rndmarker
-    rndmarker.position = random_location; // Update the position for the marker
-  
-    // Update the description and correct answer in HTML
-    document.getElementById("poi-description").innerText = random_desc;
-    document.getElementById("correct-answer").innerText = "Location: " + random_name;
-  } 
-  
-  function disableMap() {
-    map.setOptions({
-        draggable: true, // Disable dragging
-        disableDefaultUI: true, // Disable default UI elements (optional) 
-        zoomControl: true, // Enable zoom control
-        scrollwheel: true, // Allow zooming with scrollwheel
-        gestureHandling: "auto" // Allow zooming with gestures (like pinch zoom on touch devices)
-    });
-  
-    // Optionally, remove the click listener to prevent adding markers
-    google.maps.event.clearListeners(map, 'click');
-  } 
-  
-  function enableMap() {
-    map.setOptions({
-      draggable: true, // Enable dragging
-      disableDefaultUI: false // Enable default UI elements (optional)
-    }); 
-  
-    map.addListener("click", (mapsMouseEvent) => {
-      marker.setMap(null);
-      guess_location = mapsMouseEvent.latLng;
-      marker = new AdvancedMarkerElement({
-          map,
-          position: mapsMouseEvent.latLng
-      });   
-      markers.push(marker); 
-      
-      const checkbox = document.getElementById("myCheckbox");
-      const label = document.getElementById("custom-checkbox");
-      const guessButton = document.getElementById("translateCheckbox");  
-      const message = document.getElementById("preguess-message"); 
-  
-      checkbox.disabled = false;
-      label.disabled = false;
-      guessButton.removeAttribute("hidden");
-      guessButton.disabled = false; 
-      if (message) message.style.display = "none"; 
-  });
-  } // Close the enableMap function
-  
-  
-  
-  initialize();
+
+  startRound();
+}
+
+boot();

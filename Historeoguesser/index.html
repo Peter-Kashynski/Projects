@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Historeoguesser!</title>
-
-    <link rel="stylesheet" type="text/css" href="./style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Historeoguesser</title>
+    <link rel="stylesheet" href="./style.css" />
     <script>
       (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})
         ({key: "AIzaSyARjckgBX1rkxIW7bYHtj_aV6jFYBqqZ34", v: "weekly"});
@@ -12,64 +12,45 @@
     <script type="module" src="./index.js"></script>
   </head>
   <body>
-    <div id="map"></div>
+    <div id="street-view"></div>
 
-    <div id="minimap"></div>  
-    
-
-
-    <div class="floating-panel-flexbox">   
-      <div class="floating-panel"> 
-        <div class="where-am-i"><h1>Where am I?</h1></div>  
-      </div>   
-      <div> </div>
-    </div>   
-
-    <div class="guess-flexbox"> 
-      <div class="checkbox-container">
-        <input type="checkbox" id="myCheckbox" class="checkbox" hidden >
-        <label for="myCheckbox" id="custom-checkbox" class="custom-checkbox" hidden></label>
+    <header class="hud">
+      <div>
+        <p class="eyebrow">William &amp; Mary</p>
+        <h1>Historeoguesser</h1>
       </div>
-      <div class="guess-button" class="hidden"><button class="guess-button-text translateCheckbox" id="translateCheckbox" class="hidden" disabled> Guess </button></div>  
-      <!-- <div class="preguess-message"><h1 class="preguess-message" id="preguess-message"> Place a marker on the map to make a guess!</h1></div>    -->
-      <button class="hidden" id="next-location-btn" hidden> 
-        <div> 
-          <div class="next-location"> Next Location </div> 
+      <div class="stats">
+        <div>
+          <span>Round</span>
+          <strong id="round-label">1</strong>
         </div>
-      </button>  
-      <!-- <div class="distance-display"> 
-        <span id="distance-value"></span> 
-      </div>  -->
-      <div class="description-flexbox">   
-        <div class="description-title-flexbox">  
-          <div id="correct-answer"> </div> 
+        <div>
+          <span>Score</span>
+          <strong id="score-label">0</strong>
         </div>
-        <div class="poi-description-flexbox"> 
-          <div><h2 id="poi-description"></h2></div>
-        </div>
-      </div>   
+      </div>
+    </header>
+
+    <p id="hint" class="hint">Look around, then hover the map and drop a pin.</p>
+
+    <div class="actions">
+      <button id="guess-btn" type="button" disabled>Guess</button>
+      <button id="next-btn" type="button" hidden>Next location</button>
     </div>
-      
-      <div class="score-flexbox">  
-        <div class="floating-score">
-          <div class="title-flexbox"> 
-            <div class="score-title"><h1> Your Guess Was:</h1></div> 
-          </div>  
-          <div class="points-flexbox">   
-            <div class="poopass">  
-              <!-- <div class="distance-display">  -->
-                <div id="distance-value"></div> 
-              <!-- </div>  -->
-            </div>
-          </div>  
-          <div class="meters-away-flexbox">  
-            <div class="meters-away"><h1> Meters Away! </h1></div>  
-          </div>
-        </div> 
-      </div> 
 
+    <section id="result" class="result" hidden>
+      <p class="result-kicker">Your guess was</p>
+      <p class="result-distance"><span id="distance-value">0</span> meters away</p>
+      <p class="result-points">+<span id="points-value">0</span> points</p>
+      <h2 id="place-name"></h2>
+      <p id="place-desc"></p>
+    </section>
 
+    <div id="map-dock" class="map-dock">
+      <div class="map-label">Hover to guess</div>
+      <div id="minimap"></div>
+    </div>
 
-
+    <div id="maps-error" class="maps-error" hidden></div>
   </body>
 </html>

@@ -1,419 +1,303 @@
-/* 
- * Always set the map height explicitly to define the size of the div element
- * that contains the map. 
- */
- #map {
-    position: fixed;
-    inset: 0;
-    width: 100%; 
-    height: 100%;
-    z-index: 1;
-    background: #1a1a1a;
-  } 
-  
-  #minimap {
-    position: absolute;
-    width: 40%; 
-    height: 70%;
-    bottom: 25%;
-    left: 85%;
-    z-index: 2;
-    border: 7px solid rgb(220, 220, 220, 0.8); 
-    border-style: groove; 
-    transition: transform 0.3s ease;
-  } 
-  
-  #minimap:hover { 
-    transform: translate(-26vw, -47vh);
-  } 
-  .hidden {
-    visibility: hidden;
-  } 
-  .visible {
-    visibility: visible; /* Make the element visible */
-    opacity: 1; /* Fully opaque */
-    transition: opacity 0.5s linear; /* Smooth opacity transition */
-  }   
-  #preguess-message {  
-    margin-right: 0vw;
-    margin-top: 2vw; 
-    color: red;   
-    width: 20vw; 
-    text-align: center; 
-    font-size: 1.5vw;  
-    font-weight: 1000; 
-    user-select: none; /* For modern browsers */
-    -webkit-user-select: none; /* For Safari */
-    -moz-user-select: none; /* For Firefox */
-  } 
-  .guess-flexbox {  
-    display: flex; 
-    position: absolute;  
-    align-items: center; 
-    justify-content: flex-start;  
-    flex-direction: column;   
-    height: 20vh; 
-    width: 10vw;  
-    /* border: 3px solid black; */
-    z-index: 10;  
-    left: 50%;  
-    transform: translateX(-50%);
-    top: 16vh;
-  }   
-  .guess-flexbox button {  
-    display: block; 
-    margin: 0;
-  
-  }
-  .guess-button {  /* actual button */
-    display: flex;
-    justify-content: center; /* Centers the button horizontally within the div */ 
-    margin-top: 0vh; 
-    position: absolute;  
-  }     
-  .guess-button-text{ /* text on the button */
-    font-size: 2.5vw;  
-    user-select: none; /* For modern browsers */
-    -webkit-user-select: none; /* For Safari */
-    -moz-user-select: none; /* For Firefox */ 
-  }     
-  #custom-checkbox {
-    display: inline-block;
-    height: 7vh;  
-    width: 9vw;  /* Background color of the custom checkbox */
-    border-radius: 5px;       /* Optional: rounded corners */
-    cursor: pointer;          /* Makes the label clickable */
-    position: relative;       /* Needed for the checkmark positioning */  
-    z-index: 100; 
-  } 
-  #translateCheckbox {   /* actual button */ 
-    position: absolute;
-    margin-left: 5vw;
-    height: 7vh; 
-    width: 10vw; 
-    color: white; 
-    background-color: red;  
-    margin: 0; 
-    border-radius: 0.5vw;
-  } 
-  #translateCheckbox:disabled { 
-    background-color: #d6d6d6; /* Color when disabled */
-    color: #a1a1a1; /* Text color when disabled */
-    cursor: not-allowed; /* Change cursor to not-allowed */
-  }   
-  #next-location-btn {   
-    position: relative;
-    height: 7vh; 
-    width: 10vw; 
-    z-index: 10; 
-    margin-top: 1vh; 
-    border-radius: 0.5vw;  
-  }  
-  .next-location {  
-    font-size: 1.3vw; 
-    font-weight: 550;
-    align-items: center; 
-    justify-content: center; 
-  }
-  
-  .description-flexbox { /* correct location pops up once guess is made */  
-    display: flex; 
-    position: absolute;   
-    align-items: center; 
-    flex-direction: column; 
-    transition: transform 1s ease;  
-    background-color: rgb(255, 255, 255, 0.7); 
-    border-radius: 10%;
-    border: 3px solid rgb(250, 250, 250, 0.6);
-    height: 55vh; 
-    width: 50vw;  
-    margin-top: 84vh; 
-    margin-right: 40vw; 
-    /* border: 5px solid purple ; */
-  }    
-  .description-flexbox.translate {
-    transform: translateY(-60vh); 
-  }
-  .poi-description-flexbox { 
-    display: flex; 
-    position: relative;  
-    align-items: center; 
-    justify-content: center; 
-    flex-direction: column;    
-    /* border: 2px solid red;    */
-    width: 100%;  
-    height: 100%; 
-    margin-top: 0vh;
-   }
-  #poi-description {  
-    padding-right: 1.7vw;   
-    padding-left: 1.7vw; 
-    padding-top: 0;
-    align-items: flex-start; 
-    text-align: center; 
-    font-size: 1.9vw; 
-    margin-top: 0vh;    
-    /* border: 2px solid black; */
-  }
-  /* .distance-display {  
-    position: relative;
-    height: 8vh;
-    width: 100%;  
-    align-items: center; 
-    text-align: center; 
-    justify-content: center;
-    font-size: 5vw; 
-    color: #333; 
-    font-weight: bold;
-    margin: 0;
-  }    */
-  .description-title-flexbox {  
-    display: flex;
-    position: relative;   
-    align-items: center;  
-    justify-content: center;
-    /* border: 2px solid black;   */
-    height: 10vh; 
-    width: 100%;  
-    margin-top: 3vh;
-  } 
-  #correct-answer { 
-    font-size: 2.5vw; 
-    text-align: center;
-  }
-  
-  #distance-value { 
-    color: #ff0000; 
-    font-size: 3vw;  
-    font-weight: 500;
-    z-index: 10; 
-    text-align: center;    
-    user-select: none; /* For modern browsers */
-    -webkit-user-select: none; /* For Safari */
-    -moz-user-select: none; /* For Firefox */
-  } 
-  .translate {
-    transform: translateX(200px);   
-    transition: transform 0.5s ease; 
-  }
-  /* .description-text { 
-    font-size: 1vw; 
-    padding: 15px;  
-  }    */
-  
-  /* Translate the element when checkbox is checked */
-  #myCheckbox:checked ~ .description-flexbox {
-    transform: translateY(-60vh); /* Adjust the value for how far you want it to move */
-  }   
-  
-  html, body {
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    overflow: hidden; /* Prevent scrolling when using full-page elements */
-    font-family: Arial, sans-serif;  /* Adding a global font style */
-  }
-  html,
-  body {
-    height: 100%;
-    margin: 0;
-    padding: 0;
-  }
-  
-  #street-view {
-    height: 100%;  
-    position: relative;
-  } 
-  button {
-    width: 100px;
-    height: 25px;
-    color: white;
-    background-color: red;
-  }
-  
-  img {
-  padding-top: 10px;
-  }
-  
-  #street-view {
+:root {
+  --ink: #142018;
+  --paper: rgba(255, 252, 246, 0.94);
+  --green: #115740;
+  --gold: #c4a35a;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
   height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+  background: #101612;
+  color: var(--ink);
+}
+
+#street-view {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #1b2420;
+}
+
+.hud {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.hud h1,
+.hud p,
+.stats strong,
+.stats span {
+  margin: 0;
+}
+
+.eyebrow {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: #f4efe4;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+
+.hud h1 {
+  color: white;
+  font-size: 32px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+}
+
+.stats div {
+  min-width: 92px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.stats span {
+  display: block;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5d675f;
+}
+
+.stats strong {
+  font-size: 22px;
+}
+
+.hint {
+  position: fixed;
+  top: 92px;
+  left: 50%;
+  z-index: 5;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(20, 32, 24, 0.72);
+  color: white;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.actions {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9;
+}
+
+.actions button {
+  min-width: 160px;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green);
+  color: white;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.actions button:disabled {
+  background: #8d958f;
+  cursor: not-allowed;
+}
+
+.result {
+  position: fixed;
+  left: 16px;
+  bottom: 80px;
+  z-index: 9;
+  width: min(380px, calc(100vw - 32px));
+  max-height: 46vh;
+  overflow: auto;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.result[hidden],
+.maps-error[hidden],
+.actions button[hidden] {
+  display: none;
+}
+
+.result-kicker,
+.result-distance,
+.result-points,
+.result h2,
+.result p {
+  margin: 0;
+}
+
+.result-kicker {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5d675f;
+}
+
+.result-distance {
+  margin-top: 4px;
+  font-size: 28px;
+}
+
+.result-points {
+  margin: 4px 0 10px;
+  color: var(--green);
+  font-family: "Segoe UI", sans-serif;
+  font-weight: 700;
+}
+
+.result h2 {
+  font-size: 22px;
+}
+
+.result p {
+  margin-top: 8px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.map-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 8;
+  width: 240px;
+  height: 168px;
+  overflow: hidden;
+  border: 3px solid white;
+  border-radius: 16px;
+  background: white;
+  box-shadow: var(--shadow);
+  transition: width 0.28s ease, height 0.28s ease;
+}
+
+.map-dock.open {
+  width: min(560px, calc(100vw - 36px));
+  height: min(460px, calc(100vh - 110px));
+}
+
+.map-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(20, 32, 24, 0.78);
+  color: white;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.map-dock.open .map-label {
+  display: none;
+}
+
+#minimap {
+  width: 100%;
+  height: 100%;
+}
+
+.maps-error {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 20;
+  width: min(460px, calc(100vw - 32px));
+  transform: translate(-50%, -50%);
+  padding: 18px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: var(--shadow);
+  font-family: "Segoe UI", sans-serif;
+}
+
+@media (max-width: 720px) {
+  .hud {
+    flex-wrap: wrap;
   }
-  
-  .floating-panel-flexbox { 
-    display: flex; 
-    position: absolute;  
-    align-items: center; 
-    justify-content: center; 
-    flex-direction: column; 
-    top: 15px;
-    z-index: 5; 
+
+  .hud h1 {
+    font-size: 22px;
+  }
+
+  .stats {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .stats div {
+    min-width: 72px;
+  }
+
+  .hint {
+    top: 118px;
+    width: calc(100vw - 32px);
     text-align: center;
-    font-family: "Roboto", "sans-serif";
-    line-height: 30px;
-    width: 20vw;
-    height: 12vh;   
-    margin-left: 40vw;   
-    /* border: 2px solid black; */
-  }     
-  
-  .floating-panel { 
-    display: flex;
-    position: relative;  
-    align-items: center;  
-    justify-content: center;
-    flex-direction: row;
-    z-index: 5;  
-    background-color: rgb(255, 255, 255, 0.5); 
-    padding: 5px;
-    border: 3px solid rgb(220, 220, 220, 0.8); 
-    text-align: center;
-    font-family: "Roboto", "sans-serif";
-    width: 18vw;
-    height: 10vh; 
-    font-size: 0.8vw; 
-    border-radius: 30%; 
-  }   
-  
-  .where-am-i { 
-    position: relative;  
-    z-index: 5;  
-    padding: 10px;   
-    font-size: 1.3vw; 
-    user-select: none; /* For modern browsers */
-    -webkit-user-select: none; /* For Safari */
-    -moz-user-select: none; /* For Firefox */
-    
   }
-  
-  /* .tj-image {   
-    position: relative; 
-     border: 3px solid #fff; 
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); 
-    width: 35px; 
-    height: auto; 
-    object-fit: cover; 
-    object-position: top; 
-    overflow: hidden; 
-    margin-bottom: 1vh;
-  }   */
-  
-  .score-flexbox {  
-    display: flex; 
-    position: absolute;  
-    align-items: center; 
-    justify-content: center; 
-    flex-direction: row;  
-    top: 0; 
-    margin-top: 3vh;
-    z-index: 5; 
-    text-align: center;
-    font-family: "Roboto", "sans-serif"; 
-    width: 15vw;  
-    height: 30vh;
-    margin-left: 1vw;     
-  
-    /* border: 4px solid red; */
-  }  
-  .title-flexbox {  
-    display: flex; 
-    position: relative;  
-    align-items: center; 
-    justify-content: center; 
-    flex-direction: row; 
-    width: 100%; 
-    /* border: 2px solid blue;  */
-    height: 8vh; 
-    margin-top: 2vh;
-  
-  } 
-  .points-flexbox {  
-    display: flex; 
-    position: relative;
-    align-items: center; 
-    justify-content: center; 
-    flex-direction: column;   
-    margin-top: 0vh;  
-    width: 100%; 
-    height: 10vh;  
+
+  .map-dock {
+    right: 10px;
+    bottom: 68px;
+    width: 148px;
+    height: 108px;
   }
-  .floating-score {
-    position: relative;   
-    top: 0px;
-    z-index: 5;
-    background-color: rgb(255, 255, 255, 0.4); 
-    text-align: center;
-    font-family: "Roboto", "sans-serif"; 
-    border: 3px solid rgb(220, 220, 220, 0.8); 
-    line-height: 30px;
-    font-size: 0.8vw; 
-    border-radius: 30%;
-    font-size: 1.0vw; 
-    height: 30vh; 
-    width: 15vw;
+
+  .map-dock.open {
+    right: 10px;
+    bottom: 68px;
+    width: calc(100vw - 20px);
+    height: min(420px, calc(100vh - 190px));
   }
-  .score-title { 
-    font-size: 0.8vw; 
-    margin-top: 0vh; 
-    user-select: none; /* For modern browsers */
-    -webkit-user-select: none; /* For Safari */
-    -moz-user-select: none; /* For Firefox */
+
+  .actions {
+    left: 10px;
+    bottom: 10px;
   }
-  .poopass {    
-    align-content: center; 
-    justify-content: center;
-    height: 8vh;
-    width: 10vw; 
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-    background-color: rgb(255, 255, 255, 0.3);   
-  }  
-  .meters-away-flexbox { 
-    display: flex; 
-    position: relative; 
-    align-items: center;  
-    justify-content: center; 
-    width: 100%;   
-  
+
+  .actions button {
+    min-width: 128px;
+    height: 44px;
   }
-  .meters-away {  
-    align-items: center; 
-    font-size: 0.8vw; 
-    margin-top: 0vh; 
-    text-align: center;  
-    width: 100%;  
-    height: 100%; 
-    user-select: none; /* For modern browsers */
-    -webkit-user-select: none; /* For Safari */
-    -moz-user-select: none; /* For Firefox */
+
+  .result {
+    bottom: 68px;
+    width: calc(100vw - 20px);
   }
-  
-  .checkbox-flexbox{ 
-    display: flex; 
-    justify-content: center; 
-    align-items: center;  
-    position: absolute;
-    height: 20vh; 
-    width: 20vw; 
-    border: 2px solid black;
-  }  
-  
-  .translateCheckbox { 
-    z-index: 10; 
-    position: absolute;  
-    margin-left: -7rem; /* Adjust as needed */
-    transition: transform 0.3s; /* Smooth transition */
-  }  
-  /* [END maps_streetview_embed] */ 
-  
-  @media (max-width: 2560px) { 
-    #poi-description {  
-      line-height: 1.3;  
-    }    
-  } 
-  
-  @media (max-width: 1920px) { 
-    #poi-description {  
-      line-height: 1.4;  
-      font-size: 1.8vw; 
-    }    
-  
-  }
+}
