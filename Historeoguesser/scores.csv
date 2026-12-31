@@ -1,0 +1,51 @@
+TeamID,JudgeName,Specialization,MarketPotential,Innovation,Feasibility
+T001,Amara Dune,Entrepreneurship,8,8,7
+T001,Nadia Serik,Corporate Strategy,8,7,8
+T001,Rayan Voss,Venture Capital,9,8,7
+T001,Samir Azad,Finance,7,7,8
+T001,Yasmin Noor,International Business,8,8,7
+T002,Amara Dune,Entrepreneurship,9,8,8
+T002,Nadia Serik,Corporate Strategy,9,7,9
+T002,Rayan Voss,Venture Capital,10,9,8
+T002,Samir Azad,Finance,8,7,8
+T002,Yasmin Noor,International Business,9,8,8
+T003,Amara Dune,Entrepreneurship,8,8,8
+T003,Nadia Serik,Corporate Strategy,8,7,9
+T003,Rayan Voss,Venture Capital,8,9,7
+T003,Samir Azad,Finance,7,7,9
+T003,Yasmin Noor,International Business,8,8,8
+T004,Amara Dune,Entrepreneurship,8,9,8
+T004,Nadia Serik,Corporate Strategy,7,8,9
+T004,Rayan Voss,Venture Capital,8,9,8
+T004,Samir Azad,Finance,7,7,8
+T004,Yasmin Noor,International Business,8,8,8
+T005,Amara Dune,Entrepreneurship,7,7,8
+T005,Nadia Serik,Corporate Strategy,8,6,8
+T005,Rayan Voss,Venture Capital,7,8,7
+T005,Samir Azad,Finance,8,6,8
+T005,Yasmin Noor,International Business,8,7,8
+T006,Amara Dune,Entrepreneurship,9,7,9
+T006,Nadia Serik,Corporate Strategy,9,6,9
+T006,Rayan Voss,Venture Capital,8,8,8
+T006,Samir Azad,Finance,8,7,9
+T006,Yasmin Noor,International Business,9,7,8
+T007,Amara Dune,Entrepreneurship,7,8,7
+T007,Nadia Serik,Corporate Strategy,7,7,8
+T007,Rayan Voss,Venture Capital,8,8,7
+T007,Samir Azad,Finance,6,7,8
+T007,Yasmin Noor,International Business,7,8,7
+T008,Amara Dune,Entrepreneurship,8,8,7
+T008,Nadia Serik,Corporate Strategy,9,7,8
+T008,Rayan Voss,Venture Capital,8,8,7
+T008,Samir Azad,Finance,7,7,8
+T008,Yasmin Noor,International Business,9,8,8
+T009,Amara Dune,Entrepreneurship,8,10,6
+T009,Nadia Serik,Corporate Strategy,7,9,7
+T009,Rayan Voss,Venture Capital,8,10,6
+T009,Samir Azad,Finance,6,8,7
+T009,Yasmin Noor,International Business,7,9,6
+T010,Amara Dune,Entrepreneurship,9,8,9
+T010,Nadia Serik,Corporate Strategy,9,7,9
+T010,Rayan Voss,Venture Capital,9,8,8
+T010,Samir Azad,Finance,8,7,9
+T010,Yasmin Noor,International Business,8,8,9

@@ -1,0 +1,12 @@
+
+
+T001,Amara Dune,Entrepreneurship,8,8,7
+T002,Amara Dune,Entrepreneurship,9,8,8
+T003,Amara Dune,Entrepreneurship,8,8,8
+T004,Amara Dune,Entrepreneurship,8,9,8
+T005,Amara Dune,Entrepreneurship,7,7,8
+T006,Amara Dune,Entrepreneurship,9,7,9
+T007,Amara Dune,Entrepreneurship,7,8,7
+T008,Amara Dune,Entrepreneurship,8,8,7
+T009,Amara Dune,Entrepreneurship,8,10,6
+T010,Amara Dune,Entrepreneurship,9,8,9

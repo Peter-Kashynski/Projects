@@ -1,0 +1,10 @@
+T001,Yasmin Noor,International Business,8,8,7
+T002,Yasmin Noor,International Business,9,8,8
+T003,Yasmin Noor,International Business,8,8,8
+T004,Yasmin Noor,International Business,8,8,8
+T005,Yasmin Noor,International Business,8,7,8
+T006,Yasmin Noor,International Business,9,7,8
+T007,Yasmin Noor,International Business,7,8,7
+T008,Yasmin Noor,International Business,9,8,8
+T009,Yasmin Noor,International Business,7,9,6
+T010,Yasmin Noor,International Business,8,8,9

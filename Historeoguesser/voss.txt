@@ -1,0 +1,10 @@
+T001,Rayan Voss,Venture Capital,9,8,7
+T002,Rayan Voss,Venture Capital,10,9,8
+T003,Rayan Voss,Venture Capital,8,9,7
+T004,Rayan Voss,Venture Capital,8,9,8
+T005,Rayan Voss,Venture Capital,7,8,7
+T006,Rayan Voss,Venture Capital,8,8,8
+T007,Rayan Voss,Venture Capital,8,8,7
+T008,Rayan Voss,Venture Capital,8,8,7
+T009,Rayan Voss,Venture Capital,8,10,6
+T010,Rayan Voss,Venture Capital,9,8,8
