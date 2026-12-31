@@ -37,11 +37,6 @@
 
     <p id="hint" class="hint">Look around, then hover the map and drop a pin.</p>
 
-    <div class="actions">
-      <button id="guess-btn" type="button" disabled>Place a pin</button>
-      <button id="next-btn" type="button" hidden>Next location</button>
-    </div>
-
     <section id="result" class="result" hidden>
       <p class="result-kicker">Your guess was</p>
       <p class="result-distance"><span id="distance-value">0</span> meters away</p>
@@ -54,7 +49,8 @@
       <div class="map-stage">
         <div id="minimap"></div>
       </div>
-      <div id="pin-prompt" class="pin-prompt">Place your pin on the map</div>
+      <button id="guess-btn" class="map-footer-btn" type="button" disabled>Place your pin on the map</button>
+      <button id="next-btn" class="map-footer-btn" type="button" hidden>Next location</button>
     </div>
 
     <div id="maps-error" class="maps-error" hidden></div>

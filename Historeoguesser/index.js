@@ -252,8 +252,9 @@ function setMapOpen(open) {
 
 function setPinReady(ready) {
   mapDock.classList.toggle("has-pin", ready);
+  guessBtn.hidden = false;
   guessBtn.disabled = !ready;
-  guessBtn.textContent = ready ? "Guess" : "Place a pin";
+  guessBtn.textContent = ready ? "Guess" : "Place your pin on the map";
 }
 
 function metersBetween(a, b) {
@@ -411,7 +412,6 @@ function submitGuess() {
   guessBtn.hidden = true;
   nextBtn.hidden = false;
   mapDock.classList.add("revealed");
-  mapDock.classList.remove("has-pin");
 }
 
 async function boot() {
