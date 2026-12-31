@@ -37,33 +37,6 @@ Integrated PumpPortal’s WebSocket feed and local-trade API so the same rules c
 
 <img width="1651" height="1311" alt="image" src="https://github.com/user-attachments/assets/d528b823-7adc-4df9-a81f-255d07ab724f" />
 
-# Trading Card Marketplace — Full Stack Web Application
-
-A secure full-stack e-commerce platform designed for buying, selling, and trading cards, built with Flask and SQLAlchemy.
-The application provides a seamless experience with robust user authentication, real-time search functionality, and integrated payment processing.
-
-Users can create accounts, browse and filter dynamic listings, and securely complete transactions through the Stripe API, which handles session-based checkout, webhooks, and payment confirmations.
-A normalized PostgreSQL database manages user profiles, listings, transactions, and item availability, ensuring data consistency and scalability.
-
-The front end is designed with Bootstrap and custom CSS, featuring responsive layouts, image carousels, dropdown menus, and paginated listings for smooth navigation and usability.
-
-## Features
-- Full user authentication with session handling  
-- Dynamic listings with real-time search and filtering  
-- **Stripe API integration** for secure payment processing (checkout sessions, webhooks, and payment confirmations)  
-- Normalized **PostgreSQL database** with SQLAlchemy ORM for managing listings, users, transactions, and availability  
-- Responsive UI with **Bootstrap + custom CSS**, including image carousels, dropdowns, and paginated listings  
-
-## Tech Stack
-- **Front End:** Bootstrap, Custom CSS  
-- **Back End:** Flask, SQLAlchemy  
-- **Database:** PostgreSQL  
-- **Payments:** Stripe API  
-- **Version Control:** Git & GitHub
-<img width="1897" height="865" alt="PokeBayUserListings" src="https://github.com/user-attachments/assets/ad769c65-4e7c-4e02-80b8-465417b9a1f9" />
-<img width="1900" height="867" alt="PokeBayMarketplace" src="https://github.com/user-attachments/assets/4393312a-a2e3-4d26-9725-5ac778e8e8cc" />
-<img width="1900" height="867" alt="PokeBayCardPage" src="https://github.com/user-attachments/assets/adfa5fd3-77de-4008-9cc2-b15936c68639" />
-
 # NFL Predictor — Machine Learning Project
 
 A machine-learning project designed to predict NFL game outcomes using real-world data and statistical models.  
