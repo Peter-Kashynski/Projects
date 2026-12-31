@@ -216,6 +216,40 @@ function showMapsError(message) {
   mapsErrorEl.textContent = message;
 }
 
+function markDevMaps() {
+  document.documentElement.classList.add("maps-dev-mode");
+}
+
+function dismissMapsDialogs() {
+  document.querySelectorAll("button").forEach((button) => {
+    const label = (button.textContent || "").trim();
+    if (label === "OK" || button.classList.contains("dismissButton")) {
+      button.click();
+    }
+  });
+  document.querySelectorAll("div, span").forEach((el) => {
+    if (el.childElementCount === 0 && /for development purposes only/i.test(el.textContent || "")) {
+      el.style.display = "none";
+    }
+  });
+}
+
+function watchMapsNags() {
+  const scan = () => {
+    const text = document.body.innerText || "";
+    if (/can't load google maps correctly|billingnotenabled|for development purposes only/i.test(text)) {
+      markDevMaps();
+    }
+    dismissMapsDialogs();
+  };
+  scan();
+  const observer = new MutationObserver(() => {
+    window.clearTimeout(watchMapsNags.timer);
+    watchMapsNags.timer = window.setTimeout(scan, 80);
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+
 function refreshMap() {
   if (!map) return;
   const center = map.getCenter();
@@ -416,6 +450,7 @@ async function boot() {
     startRound();
   });
 
+  watchMapsNags();
   startRound();
 }
 

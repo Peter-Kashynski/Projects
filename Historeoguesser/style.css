@@ -28,6 +28,16 @@ body {
   background: #1b2420;
 }
 
+/* Google inverts Street View when the API key has no billing. Flip it back. */
+html.maps-dev-mode #street-view {
+  filter: invert(1);
+}
+
+html.maps-dev-mode .gm-err-container,
+html.maps-dev-mode .dismissButton {
+  display: none !important;
+}
+
 .hud {
   position: fixed;
   top: 16px;
