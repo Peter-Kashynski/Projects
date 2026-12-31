@@ -26,11 +26,22 @@ body {
   width: 100% !important;
   height: 100% !important;
   background: #1b2420;
+  transform: translateZ(0);
 }
 
-/* Google inverts Street View when the API key has no billing. Flip it back. */
-html.maps-dev-mode #street-view {
-  filter: invert(1);
+/* Invert with a blend overlay so Street View can keep rendering at full speed. */
+#color-fix {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #fff;
+  mix-blend-mode: difference;
+}
+
+html.maps-dev-mode #color-fix {
+  display: block;
 }
 
 html.maps-dev-mode .gm-err-container,
@@ -213,7 +224,6 @@ html.maps-dev-mode .dismissButton {
   border-radius: 16px;
   background: white;
   box-shadow: var(--shadow);
-  transition: width 0.28s ease, height 0.28s ease;
 }
 
 .map-dock.open {

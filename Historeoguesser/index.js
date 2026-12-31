@@ -221,33 +221,21 @@ function markDevMaps() {
 }
 
 function dismissMapsDialogs() {
+  document.querySelectorAll("button.dismissButton").forEach((button) => button.click());
   document.querySelectorAll("button").forEach((button) => {
-    const label = (button.textContent || "").trim();
-    if (label === "OK" || button.classList.contains("dismissButton")) {
-      button.click();
-    }
-  });
-  document.querySelectorAll("div, span").forEach((el) => {
-    if (el.childElementCount === 0 && /for development purposes only/i.test(el.textContent || "")) {
-      el.style.display = "none";
-    }
+    if ((button.textContent || "").trim() === "OK") button.click();
   });
 }
 
 function watchMapsNags() {
-  const scan = () => {
-    const text = document.body.innerText || "";
-    if (/can't load google maps correctly|billingnotenabled|for development purposes only/i.test(text)) {
-      markDevMaps();
-    }
+  markDevMaps();
+  let attempts = 0;
+  const tick = () => {
     dismissMapsDialogs();
+    attempts += 1;
+    if (attempts < 6) window.setTimeout(tick, 400);
   };
-  scan();
-  const observer = new MutationObserver(() => {
-    window.clearTimeout(watchMapsNags.timer);
-    watchMapsNags.timer = window.setTimeout(scan, 80);
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
+  tick();
 }
 
 function refreshMap() {
@@ -316,15 +304,17 @@ async function showStreetView(position) {
 
   const options = {
     clickToGo: true,
-    linksControl: true,
-    panControl: true,
-    zoomControl: true,
+    linksControl: false,
+    panControl: false,
+    zoomControl: false,
     addressControl: false,
     showRoadLabels: false,
     fullscreenControl: false,
+    imageDateControl: false,
     motionTracking: false,
     motionTrackingControl: false,
     enableCloseButton: false,
+    disableDefaultUI: true,
   };
 
   if (panoId) options.pano = panoId;
