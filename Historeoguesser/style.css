@@ -145,7 +145,7 @@ html.maps-dev-mode .dismissButton {
 .maps-error[hidden],
 .end-screen[hidden],
 .map-footer-btn[hidden] {
-  display: none;
+  display: none !important;
 }
 
 .end-screen {
@@ -266,7 +266,7 @@ html.maps-dev-mode .dismissButton {
   display: flex;
   flex-direction: column;
   width: 220px;
-  height: 194px;
+  height: 154px;
   overflow: hidden;
   border: 3px solid white;
   border-radius: 16px;
@@ -304,8 +304,8 @@ html.maps-dev-mode .dismissButton {
 }
 
 .map-footer-btn {
-  display: flex;
-  flex: 0 0 40px;
+  display: none;
+  flex: 0 0 52px;
   align-items: center;
   justify-content: center;
   width: 100%;
@@ -316,17 +316,16 @@ html.maps-dev-mode .dismissButton {
   background: #6f6f6f;
   color: white;
   font-family: "Segoe UI", sans-serif;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 650;
   letter-spacing: 0.01em;
   text-align: center;
   cursor: default;
-  transition: background 0.2s ease, flex-basis 0.28s ease, font-size 0.28s ease;
+  transition: background 0.2s ease;
 }
 
-.map-dock.open .map-footer-btn {
-  flex-basis: 52px;
-  font-size: 15px;
+.map-dock.open .map-footer-btn:not([hidden]) {
+  display: flex;
 }
 
 .map-footer-btn:disabled {
@@ -388,12 +387,12 @@ html.maps-dev-mode .dismissButton {
     right: 10px;
     bottom: 10px;
     width: 148px;
-    height: 148px;
+    height: 108px;
   }
 
   .map-footer-btn {
-    font-size: 11px;
-    flex-basis: 40px;
+    font-size: 13px;
+    flex-basis: 44px;
   }
 
   .map-dock.open {
