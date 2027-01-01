@@ -130,7 +130,8 @@ html.maps-dev-mode .dismissButton {
 .result {
   position: fixed;
   left: 16px;
-  bottom: 16px;
+  top: 96px;
+  bottom: auto;
   z-index: 9;
   width: min(380px, calc(100vw - 32px));
   max-height: 46vh;
@@ -266,7 +267,7 @@ html.maps-dev-mode .dismissButton {
   display: flex;
   flex-direction: column;
   width: 220px;
-  height: 154px;
+  height: 206px;
   overflow: hidden;
   border: 3px solid white;
   border-radius: 16px;
@@ -289,11 +290,15 @@ html.maps-dev-mode .dismissButton {
 
 .map-stage {
   position: relative;
-  flex: 1;
+  flex: 0 0 154px;
   min-height: 0;
   width: 100%;
   overflow: hidden;
   background: #d7d7d7;
+}
+
+.map-dock.open .map-stage {
+  flex: 1 1 auto;
 }
 
 #minimap {
@@ -324,7 +329,7 @@ html.maps-dev-mode .dismissButton {
   transition: background 0.2s ease;
 }
 
-.map-dock.open .map-footer-btn:not([hidden]) {
+.map-footer-btn:not([hidden]) {
   display: flex;
 }
 
@@ -387,7 +392,11 @@ html.maps-dev-mode .dismissButton {
     right: 10px;
     bottom: 10px;
     width: 148px;
-    height: 108px;
+    height: 152px;
+  }
+
+  .map-stage {
+    flex-basis: 108px;
   }
 
   .map-footer-btn {
@@ -401,7 +410,7 @@ html.maps-dev-mode .dismissButton {
   }
 
   .result {
-    bottom: 16px;
+    top: 128px;
     width: calc(100vw - 20px);
   }
 }
